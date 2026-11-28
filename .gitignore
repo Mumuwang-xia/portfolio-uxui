@@ -1,0 +1,17 @@
+# ===== WorkBuddy 工作区缓存（非网站内容）=====
+.workbuddy/
+.uploads/
+
+# ===== 原始 PNG 高清件（网页已改用 WebP，保留本地不上传）=====
+assets/hero/*.png
+assets/projects/*/*.png
+
+# ===== 系统 / 编辑器文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+
+# ===== Git 自身 =====
+.git/
