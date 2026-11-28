@@ -19,14 +19,17 @@
 
 ```
 assets/
-  fonts/           本地字体（woff2）
-  hero/            各项目详情页主视觉（WebP）
-  projects/        各项目详情页展示图（WebP，按项目分子目录）
-  reports/         简历、作品集 PDF 与 4 份游戏分析文档 PDF
-  gallery-thumbs/  「其他作品」三类图片的封面 + 查看图（WebP）+ data.js 数据
+  fonts/            本地字体（woff2）
+  hero/             各项目详情页主视觉（WebP 展示图 + PNG 高清原件）
+  projects/         各项目详情页展示图（WebP 展示图 + PNG 高清原件，按项目分子目录）
+  reports/          简历、作品集 PDF 与 4 份游戏分析文档 PDF
+  gallery-thumbs/   「其他作品」三类图片的封面缩略图（WebP）+ data.js 数据
+  gallery-original/ 「其他作品」三类图片的原始 PNG（点击放大时展示）
 ```
 
-图片均已转为 WebP，页面加载快；原始 PNG 高清件保留在本地、通过 `.gitignore` 排除，不上传到仓库。
+采用双图策略：**列表/缩略图用 WebP（加载快），点击放大时展示原始 PNG（清晰原件）**。
+- 设计作品详情页：展示图 `*.webp`，点击放大自动切换对应 `*.png`。
+- 其他作品图片墙：封面 `c*.webp`，点击放大展示 `gallery-original/` 里的原图。
 
 ## 如何修改内容
 

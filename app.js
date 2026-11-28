@@ -212,8 +212,9 @@ function renderDetail() {
     </div>
   `).join("");
 
+  // 展示用 WebP（加载快），点击放大用原始 PNG（清晰原件）
   const showcase = p.images.map(([src, label], i) => `
-    <figure class="showcase-item reveal" data-src="${src}">
+    <figure class="showcase-item reveal" data-src="${src.replace(/\.webp$/i, ".png")}">
       <img src="${src}" alt="${p.detailTitle} ${label} ${i + 1}" loading="lazy" />
     </figure>
   `).join("");
