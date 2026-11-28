@@ -396,51 +396,15 @@ function initSparkles() {
   });
 }
 
-/* ============ 外链：PDF / 邮箱写信页，兼容预览面板防 target=_blank 拦截 ============ */
+/* ============ 外链：PDF / 邮箱写信页，始终新窗口打开，不覆盖当前页 ============ */
 function initPdfLinks() {
-  const showTip = (text) => {
-    const tip = document.createElement("div");
-    tip.textContent = text;
-    Object.assign(tip.style, {
-      position: "fixed", left: "50%", bottom: "28px", transform: "translateX(-50%)",
-      background: "#333", color: "#fff", padding: "10px 18px", borderRadius: "99px",
-      fontSize: "13px", zIndex: "10001", boxShadow: "0 6px 20px rgba(0,0,0,.25)",
-      whiteSpace: "nowrap"
-    });
-    document.body.appendChild(tip);
-    setTimeout(() => tip.remove(), 2500);
-  };
-
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-pdf],a[data-mail]");
     if (!a) return;
-    const url = a.href;
-    const label = a.hasAttribute("data-mail") ? "邮箱" : "PDF";
-
-    // 检测是否嵌在预览面板（iframe/webview）里
-    let inFrame = false;
-    try { inFrame = window.self !== window.top; } catch (err) { inFrame = true; }
-
-    if (inFrame) {
-      // 预览面板会拦截新窗口 → 直接在当前窗口打开，并给出提示
-      a.target = "_self";
-      showTip(`正在打开${label}，看完可按浏览器后退返回`);
-      return; // 不阻止默认行为
-    }
-
-    // 普通浏览器：新标签打开；失败则退回当前窗口
-    try {
-      const win = window.open(url, "_blank", "noopener");
-      if (win) {
-        e.preventDefault();
-      } else {
-        a.target = "_self";
-        showTip(`正在打开${label}…`);
-      }
-    } catch (err) {
-      a.target = "_self";
-      showTip(`正在打开${label}…`);
-    }
+    // 不拦截默认行为：让浏览器按 target=_blank 新开标签/窗口。
+    // 之前用 window.open(..., "noopener") 时，Chrome 返回 null，被误判为“被拦截”而退回 _self，导致覆盖原页面。
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
   });
 }
 
